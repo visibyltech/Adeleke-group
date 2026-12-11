@@ -1,0 +1,494 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerified() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'usitakatelvin@gmail.com' ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+      );
+    }
+
+    function isStaff() {
+      return isVerified() && (
+        isAdmin() ||
+        (exists(/databases/$(database)/documents/staff_members/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/staff_members/$(request.auth.uid)).data.status == 'active')
+      );
+    }
+
+    function isValidOrg(orgId) {
+      return orgId in ['adeleke_co', 'advance_mc', 'streams_mercy'];
+    }
+
+    function isCommercialOrg(orgId) {
+      return orgId in ['adeleke_co', 'advance_mc'];
+    }
+
+    function isValidCurrency(currency) {
+      return currency in ['NGN', 'USD', 'GBP'];
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'primaryOrg', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'organizationName', 'primaryOrg', 'role', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
+        (!('organizationName' in data) || (data.organizationName is string && data.organizationName.size() <= 160)) &&
+        isValidOrg(data.primaryOrg) &&
+        data.role in ['client', 'staff', 'admin'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStaffMember(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'email', 'title', 'department', 'assignedOrgs', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'fullName', 'email', 'title', 'department', 'assignedOrgs', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+        data.department is string && data.department.size() >= 2 && data.department.size() <= 100 &&
+        data.assignedOrgs is list && data.assignedOrgs.size() >= 1 && data.assignedOrgs.size() <= 3 &&
+        data.assignedOrgs[0] is string && data.assignedOrgs.hasOnly(['adeleke_co', 'advance_mc', 'streams_mercy']) &&
+        data.status in ['active', 'inactive'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidServiceEnquiry(data) {
+      return data.keys().hasAll(['clientId', 'orgId', 'serviceCategory', 'fullName', 'email', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['clientId', 'orgId', 'serviceCategory', 'fullName', 'email', 'phone', 'company', 'message', 'status', 'adminNotes', 'createdAt', 'updatedAt']) &&
+        isValidId(data.clientId) &&
+        isValidOrg(data.orgId) &&
+        data.serviceCategory is string && data.serviceCategory.size() >= 2 && data.serviceCategory.size() <= 120 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
+        (!('company' in data) || (data.company is string && data.company.size() <= 160)) &&
+        data.message is string && data.message.size() >= 5 && data.message.size() <= 2500 &&
+        data.status in ['new', 'in_review', 'responded', 'archived'] &&
+        (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll(['clientId', 'orgId', 'bookingType', 'programOrSpace', 'fullName', 'email', 'preferredDate', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['clientId', 'orgId', 'bookingType', 'programOrSpace', 'fullName', 'email', 'phone', 'preferredDate', 'preferredTime', 'attendeesOrSeats', 'notes', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.clientId) &&
+        isValidOrg(data.orgId) &&
+        data.bookingType in ['consultation', 'training', 'workspace', 'foundation_partnership'] &&
+        data.programOrSpace is string && data.programOrSpace.size() >= 2 && data.programOrSpace.size() <= 160 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
+        data.preferredDate is string && data.preferredDate.size() >= 4 && data.preferredDate.size() <= 40 &&
+        (!('preferredTime' in data) || (data.preferredTime is string && data.preferredTime.size() <= 40)) &&
+        (!('attendeesOrSeats' in data) || (data.attendeesOrSeats is number && data.attendeesOrSeats >= 1 && data.attendeesOrSeats <= 500)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1500)) &&
+        data.status in ['pending', 'confirmed', 'completed', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['clientId', 'clientName', 'orgId', 'title', 'serviceType', 'status', 'progressPercent', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['clientId', 'clientName', 'orgId', 'title', 'serviceType', 'assignedStaffEmail', 'status', 'progressPercent', 'latestUpdate', 'dueDate', 'createdAt', 'updatedAt']) &&
+        isValidId(data.clientId) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        isValidOrg(data.orgId) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 180 &&
+        data.serviceType is string && data.serviceType.size() >= 2 && data.serviceType.size() <= 120 &&
+        (!('assignedStaffEmail' in data) || (data.assignedStaffEmail is string && data.assignedStaffEmail.size() <= 180)) &&
+        data.status in ['initiated', 'in_progress', 'awaiting_client', 'completed'] &&
+        data.progressPercent is number && data.progressPercent >= 0 && data.progressPercent <= 100 &&
+        (!('latestUpdate' in data) || (data.latestUpdate is string && data.latestUpdate.size() <= 1000)) &&
+        (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 40)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidClientDocument(data) {
+      return data.keys().hasAll(['clientId', 'orgId', 'storageFileId', 'fileName', 'mimeType', 'sizeBytes', 'category', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['clientId', 'orgId', 'projectId', 'storageFileId', 'fileName', 'mimeType', 'sizeBytes', 'category', 'status', 'reviewNote', 'createdAt', 'updatedAt']) &&
+        isValidId(data.clientId) &&
+        isValidOrg(data.orgId) &&
+        (!('projectId' in data) || (data.projectId is string && data.projectId.size() <= 128)) &&
+        data.storageFileId is string && data.storageFileId.size() >= 1 && data.storageFileId.size() <= 160 &&
+        data.storageFileId.matches('^[a-zA-Z0-9_.\\-]+$') &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200 &&
+        data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 120 &&
+        data.sizeBytes is number && data.sizeBytes > 0 && data.sizeBytes <= 20971520 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 80 &&
+        data.status in ['submitted', 'under_review', 'approved', 'revision_requested'] &&
+        (!('reviewNote' in data) || (data.reviewNote is string && data.reviewNote.size() <= 500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInvoice(data) {
+      return data.keys().hasAll(['clientId', 'clientEmail', 'clientName', 'orgId', 'invoiceNumber', 'description', 'currency', 'amount', 'status', 'dueDate', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['clientId', 'clientEmail', 'clientName', 'orgId', 'invoiceNumber', 'description', 'currency', 'amount', 'status', 'dueDate', 'paystackReference', 'paidAt', 'createdAt', 'updatedAt']) &&
+        isValidId(data.clientId) &&
+        data.clientEmail is string && data.clientEmail.size() >= 3 && data.clientEmail.size() <= 180 &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        isCommercialOrg(data.orgId) &&
+        data.invoiceNumber is string && data.invoiceNumber.size() >= 3 && data.invoiceNumber.size() <= 60 &&
+        data.description is string && data.description.size() >= 2 && data.description.size() <= 500 &&
+        isValidCurrency(data.currency) &&
+        data.amount is number && data.amount > 0 && data.amount <= 1000000000 &&
+        data.status in ['unpaid', 'paid', 'overdue', 'cancelled'] &&
+        data.dueDate is string && data.dueDate.size() >= 4 && data.dueDate.size() <= 40 &&
+        (!('paystackReference' in data) || (data.paystackReference is string && data.paystackReference.size() <= 120)) &&
+        (!('paidAt' in data) || (data.paidAt is string && data.paidAt.size() <= 60)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCommercialPayment(data) {
+      return data.keys().hasAll(['clientId', 'orgId', 'invoiceId', 'reference', 'amount', 'currency', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['clientId', 'orgId', 'invoiceId', 'reference', 'amount', 'currency', 'channel', 'status', 'createdAt']) &&
+        isValidId(data.clientId) &&
+        isCommercialOrg(data.orgId) &&
+        isValidId(data.invoiceId) &&
+        data.reference is string && data.reference.size() >= 4 && data.reference.size() <= 120 &&
+        data.amount is number && data.amount > 0 && data.amount <= 1000000000 &&
+        isValidCurrency(data.currency) &&
+        (!('channel' in data) || (data.channel is string && data.channel.size() <= 60)) &&
+        data.status in ['success', 'pending', 'failed'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidFoundationDonation(data) {
+      return data.keys().hasAll(['clientId', 'orgId', 'donorName', 'donorEmail', 'cause', 'frequency', 'currency', 'amount', 'reference', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['clientId', 'orgId', 'donorName', 'donorEmail', 'cause', 'frequency', 'currency', 'amount', 'reference', 'status', 'anonymous', 'createdAt', 'updatedAt']) &&
+        isValidId(data.clientId) &&
+        data.orgId == 'streams_mercy' &&
+        data.donorName is string && data.donorName.size() >= 2 && data.donorName.size() <= 120 &&
+        data.donorEmail is string && data.donorEmail.size() >= 3 && data.donorEmail.size() <= 180 &&
+        data.cause is string && data.cause.size() >= 2 && data.cause.size() <= 140 &&
+        data.frequency in ['one_time', 'monthly'] &&
+        isValidCurrency(data.currency) &&
+        data.amount is number && data.amount > 0 && data.amount <= 1000000000 &&
+        data.reference is string && data.reference.size() >= 4 && data.reference.size() <= 120 &&
+        data.status in ['confirmed', 'pending', 'failed'] &&
+        (!('anonymous' in data) || data.anonymous is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFoundationVolunteer(data) {
+      return data.keys().hasAll(['clientId', 'orgId', 'fullName', 'email', 'involvementType', 'focusArea', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['clientId', 'orgId', 'fullName', 'email', 'phone', 'involvementType', 'focusArea', 'availability', 'motivation', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.clientId) &&
+        data.orgId == 'streams_mercy' &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
+        data.involvementType in ['volunteer', 'partner_organization', 'mentor', 'medical_outreach'] &&
+        data.focusArea is string && data.focusArea.size() >= 2 && data.focusArea.size() <= 140 &&
+        (!('availability' in data) || (data.availability is string && data.availability.size() <= 120)) &&
+        (!('motivation' in data) || (data.motivation is string && data.motivation.size() <= 1500)) &&
+        data.status in ['pending', 'approved', 'active'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFoundationOutreach(data) {
+      return data.keys().hasAll(['orgId', 'title', 'pillar', 'location', 'eventDate', 'summary', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['orgId', 'title', 'pillar', 'location', 'eventDate', 'summary', 'status', 'createdAt', 'updatedAt']) &&
+        data.orgId == 'streams_mercy' &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 160 &&
+        data.pillar is string && data.pillar.size() >= 2 && data.pillar.size() <= 100 &&
+        data.location is string && data.location.size() >= 2 && data.location.size() <= 140 &&
+        data.eventDate is string && data.eventDate.size() >= 4 && data.eventDate.size() <= 40 &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 1200 &&
+        data.status in ['upcoming', 'ongoing', 'completed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotificationLog(data) {
+      return data.keys().hasAll(['clientId', 'orgId', 'recipientEmail', 'subject', 'message', 'channel', 'deliveryStatus', 'read', 'createdAt']) &&
+        data.keys().hasOnly(['clientId', 'orgId', 'recipientEmail', 'subject', 'message', 'channel', 'deliveryStatus', 'read', 'createdAt']) &&
+        isValidId(data.clientId) &&
+        isValidOrg(data.orgId) &&
+        data.recipientEmail is string && data.recipientEmail.size() >= 3 && data.recipientEmail.size() <= 180 &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 180 &&
+        data.message is string && data.message.size() >= 2 && data.message.size() <= 2000 &&
+        data.channel in ['email_and_app', 'in_app'] &&
+        data.deliveryStatus in ['sent', 'queued_in_app', 'failed'] &&
+        data.read is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['orgId', 'legalName', 'registrationPlaceholder', 'credentialsPlaceholder', 'addressPlaceholder', 'emailPlaceholder', 'phonePlaceholder', 'updatedAt']) &&
+        data.keys().hasOnly(['orgId', 'legalName', 'registrationPlaceholder', 'credentialsPlaceholder', 'addressPlaceholder', 'emailPlaceholder', 'phonePlaceholder', 'updatedAt']) &&
+        isValidOrg(data.orgId) &&
+        data.legalName is string && data.legalName.size() >= 2 && data.legalName.size() <= 160 &&
+        data.registrationPlaceholder is string && data.registrationPlaceholder.size() <= 160 &&
+        data.credentialsPlaceholder is string && data.credentialsPlaceholder.size() <= 240 &&
+        data.addressPlaceholder is string && data.addressPlaceholder.size() <= 240 &&
+        data.emailPlaceholder is string && data.emailPlaceholder.size() <= 160 &&
+        data.phonePlaceholder is string && data.phonePlaceholder.size() <= 80 &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isStaff());
+      allow list: if isStaff();
+      allow create: if isValidId(userId) && isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        (incoming().role == 'client' || (request.auth.token.email == 'usitakatelvin@gmail.com' && incoming().role == 'admin')) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'organizationName', 'primaryOrg', 'updatedAt'])) ||
+          isAdmin()
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /staff_members/{staffId} {
+      allow get: if isValidId(staffId) && (isOwner(staffId) || isStaff());
+      allow list: if isStaff();
+      allow create: if isValidId(staffId) && isAdmin() &&
+        isValidStaffMember(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(staffId) && isAdmin() &&
+        isValidStaffMember(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(staffId) && isAdmin();
+    }
+
+    match /service_enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(enquiryId) &&
+        isValidServiceEnquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        ((isVerified() && incoming().clientId == request.auth.uid) || (!isSignedIn() && incoming().clientId == 'public_guest'));
+      allow update: if isValidId(enquiryId) && isStaff() &&
+        isValidServiceEnquiry(incoming()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(bookingId) &&
+        isValidBooking(incoming()) &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        ((isVerified() && incoming().clientId == request.auth.uid) || (!isSignedIn() && incoming().clientId == 'public_guest'));
+      allow update: if isValidId(bookingId) && isValidBooking(incoming()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isStaff() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'preferredDate', 'preferredTime', 'notes', 'updatedAt'])) ||
+          (isVerified() && existing().clientId == request.auth.uid && existing().status == 'pending' && incoming().status == 'cancelled' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(projectId) && isStaff() &&
+        isValidProject(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId) && isStaff() &&
+        isValidProject(incoming()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (existing().status != 'completed' || isAdmin());
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    match /client_documents/{docId} {
+      allow get: if isValidId(docId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(docId) && isVerified() &&
+        isValidClientDocument(incoming()) &&
+        incoming().clientId == request.auth.uid &&
+        incoming().status == 'submitted' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(docId) && isStaff() &&
+        isValidClientDocument(incoming()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().storageFileId == existing().storageFileId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNote', 'updatedAt']);
+      allow delete: if isValidId(docId) && (isAdmin() || (isVerified() && existing().clientId == request.auth.uid && existing().status == 'submitted'));
+    }
+
+    match /invoices/{invoiceId} {
+      allow get: if isValidId(invoiceId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(invoiceId) && isStaff() &&
+        isValidInvoice(incoming()) &&
+        incoming().status == 'unpaid' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(invoiceId) && isValidInvoice(incoming()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().orgId == existing().orgId &&
+        incoming().amount == existing().amount &&
+        incoming().currency == existing().currency &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'dueDate', 'description', 'paystackReference', 'paidAt', 'updatedAt'])) ||
+          (isStaff() && existing().status != 'paid' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'dueDate', 'description', 'updatedAt'])) ||
+          (isVerified() && existing().clientId == request.auth.uid && existing().status in ['unpaid', 'overdue'] && incoming().status == 'paid' && incoming().paystackReference is string && incoming().paystackReference.size() >= 4 && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paystackReference', 'paidAt', 'updatedAt']))
+        );
+      allow delete: if isValidId(invoiceId) && isAdmin();
+    }
+
+    match /commercial_payments/{paymentId} {
+      allow get: if isValidId(paymentId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(paymentId) && isVerified() &&
+        isValidCommercialPayment(incoming()) &&
+        (incoming().clientId == request.auth.uid || isStaff()) &&
+        exists(/databases/$(database)/documents/invoices/$(incoming().invoiceId)) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(paymentId) && isAdmin();
+    }
+
+    match /foundation_donations/{donationId} {
+      allow get: if isValidId(donationId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(donationId) &&
+        isValidFoundationDonation(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        ((isVerified() && incoming().clientId == request.auth.uid) || (!isSignedIn() && incoming().clientId == 'public_guest'));
+      allow update: if isValidId(donationId) && isStaff() &&
+        isValidFoundationDonation(incoming()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().amount == existing().amount &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(donationId) && isAdmin();
+    }
+
+    match /foundation_volunteers/{volunteerId} {
+      allow get: if isValidId(volunteerId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(volunteerId) &&
+        isValidFoundationVolunteer(incoming()) &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        ((isVerified() && incoming().clientId == request.auth.uid) || (!isSignedIn() && incoming().clientId == 'public_guest'));
+      allow update: if isValidId(volunteerId) && isStaff() &&
+        isValidFoundationVolunteer(incoming()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(volunteerId) && isAdmin();
+    }
+
+    match /foundation_outreach/{outreachId} {
+      allow get: if isValidId(outreachId);
+      allow list: if resource.data.orgId == 'streams_mercy';
+      allow create: if isValidId(outreachId) && isStaff() &&
+        isValidFoundationOutreach(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(outreachId) && isStaff() &&
+        isValidFoundationOutreach(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(outreachId) && isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId) && (isStaff() || (isVerified() && existing().clientId == request.auth.uid));
+      allow list: if isStaff() || (isVerified() && resource.data.clientId == request.auth.uid);
+      allow create: if isValidId(notificationId) &&
+        isValidNotificationLog(incoming()) &&
+        incoming().read == false &&
+        incoming().createdAt == request.time &&
+        (isStaff() || (isVerified() && incoming().clientId == request.auth.uid) || (!isSignedIn() && incoming().clientId == 'public_guest'));
+      allow update: if isValidId(notificationId) && isVerified() &&
+        isValidNotificationLog(incoming()) &&
+        (existing().clientId == request.auth.uid || isStaff()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+      allow delete: if isValidId(notificationId) && isAdmin();
+    }
+
+    match /site_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if resource.data.orgId in ['adeleke_co', 'advance_mc', 'streams_mercy'];
+      allow create: if isValidId(settingId) && isAdmin() &&
+        isValidSiteSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) && isAdmin() &&
+        isValidSiteSettings(incoming()) &&
+        incoming().orgId == existing().orgId &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+  }
+}

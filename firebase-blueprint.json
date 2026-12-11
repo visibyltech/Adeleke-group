@@ -1,0 +1,304 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered client or staff user account profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "organizationName": { "type": "string", "maxLength": 160 },
+        "primaryOrg": { "type": "string", "enum": ["adeleke_co", "advance_mc", "streams_mercy"] },
+        "role": { "type": "string", "enum": ["client", "staff", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "primaryOrg", "role", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Staff directory entry with organisation scope and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "assignedOrgs": { "type": "array", "description": "Bounded list of organisation keys (max 3)." },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "title", "department", "assignedOrgs", "status", "createdAt", "updatedAt"]
+    },
+    "ServiceEnquiry": {
+      "title": "ServiceEnquiry",
+      "description": "Incoming service enquiry across any of the three organisations.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["adeleke_co", "advance_mc", "streams_mercy"] },
+        "serviceCategory": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "company": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2500 },
+        "status": { "type": "string", "enum": ["new", "in_review", "responded", "archived"] },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "orgId", "serviceCategory", "fullName", "email", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Consultation booking, training registration, or workspace reservation.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["adeleke_co", "advance_mc", "streams_mercy"] },
+        "bookingType": { "type": "string", "enum": ["consultation", "training", "workspace", "foundation_partnership"] },
+        "programOrSpace": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "preferredDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "preferredTime": { "type": "string", "maxLength": 40 },
+        "attendeesOrSeats": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "orgId", "bookingType", "programOrSpace", "fullName", "email", "preferredDate", "status", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Tracked client engagement or service project.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "orgId": { "type": "string", "enum": ["adeleke_co", "advance_mc", "streams_mercy"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "serviceType": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "assignedStaffEmail": { "type": "string", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["initiated", "in_progress", "awaiting_client", "completed"] },
+        "progressPercent": { "type": "number" },
+        "latestUpdate": { "type": "string", "maxLength": 1000 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "orgId", "title", "serviceType", "status", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "ClientDocument": {
+      "title": "ClientDocument",
+      "description": "Metadata for client-submitted files stored in secure server storage.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["adeleke_co", "advance_mc", "streams_mercy"] },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "storageFileId": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_.\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "approved", "revision_requested"] },
+        "reviewNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "orgId", "storageFileId", "fileName", "mimeType", "sizeBytes", "category", "status", "createdAt", "updatedAt"]
+    },
+    "CommercialInvoice": {
+      "title": "CommercialInvoice",
+      "description": "Commercial invoice for Adeleke & Co or Advance Management Consultancy (isolated from Foundation).",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "orgId": { "type": "string", "enum": ["adeleke_co", "advance_mc"] },
+        "invoiceNumber": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "currency": { "type": "string", "enum": ["NGN", "USD", "GBP"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["unpaid", "paid", "overdue", "cancelled"] },
+        "dueDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "paystackReference": { "type": "string", "maxLength": 120 },
+        "paidAt": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientEmail", "clientName", "orgId", "invoiceNumber", "description", "currency", "amount", "status", "dueDate", "createdAt", "updatedAt"]
+    },
+    "CommercialPayment": {
+      "title": "CommercialPayment",
+      "description": "Paystack commercial transaction record strictly separated from foundation donations.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["adeleke_co", "advance_mc"] },
+        "invoiceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reference": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["NGN", "USD", "GBP"] },
+        "channel": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["success", "pending", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "orgId", "invoiceId", "reference", "amount", "currency", "status", "createdAt"]
+    },
+    "FoundationDonation": {
+      "title": "FoundationDonation",
+      "description": "Humanitarian donation record for Kemi Adeleke Streams of Mercy Foundation (strictly separate ledger).",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["streams_mercy"] },
+        "donorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "donorEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "cause": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "frequency": { "type": "string", "enum": ["one_time", "monthly"] },
+        "currency": { "type": "string", "enum": ["NGN", "USD", "GBP"] },
+        "amount": { "type": "number" },
+        "reference": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["confirmed", "pending", "failed"] },
+        "anonymous": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "orgId", "donorName", "donorEmail", "cause", "frequency", "currency", "amount", "reference", "status", "createdAt", "updatedAt"]
+    },
+    "FoundationVolunteer": {
+      "title": "FoundationVolunteer",
+      "description": "Volunteer and partnership registration for the foundation.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["streams_mercy"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "involvementType": { "type": "string", "enum": ["volunteer", "partner_organization", "mentor", "medical_outreach"] },
+        "focusArea": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "availability": { "type": "string", "maxLength": 120 },
+        "motivation": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "active"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "orgId", "fullName", "email", "involvementType", "focusArea", "status", "createdAt", "updatedAt"]
+    },
+    "FoundationOutreach": {
+      "title": "FoundationOutreach",
+      "description": "Foundation humanitarian outreach campaigns and field activities.",
+      "type": "object",
+      "properties": {
+        "orgId": { "type": "string", "enum": ["streams_mercy"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "pillar": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "eventDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["upcoming", "ongoing", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orgId", "title", "pillar", "location", "eventDate", "summary", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Automated email and in-app notification log.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["adeleke_co", "advance_mc", "streams_mercy"] },
+        "recipientEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "channel": { "type": "string", "enum": ["email_and_app", "in_app"] },
+        "deliveryStatus": { "type": "string", "enum": ["sent", "queued_in_app", "failed"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "orgId", "recipientEmail", "subject", "message", "channel", "deliveryStatus", "read", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable organisation registration, address, and contact placeholders.",
+      "type": "object",
+      "properties": {
+        "orgId": { "type": "string", "enum": ["adeleke_co", "advance_mc", "streams_mercy"] },
+        "legalName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "registrationPlaceholder": { "type": "string", "maxLength": 160 },
+        "credentialsPlaceholder": { "type": "string", "maxLength": 240 },
+        "addressPlaceholder": { "type": "string", "maxLength": 240 },
+        "emailPlaceholder": { "type": "string", "maxLength": 160 },
+        "phonePlaceholder": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orgId", "legalName", "registrationPlaceholder", "credentialsPlaceholder", "addressPlaceholder", "emailPlaceholder", "phonePlaceholder", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles keyed by Firebase Auth UID."
+    },
+    "/staff_members/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff roster keyed by UID for role verification."
+    },
+    "/service_enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/ServiceEnquiry" },
+      "description": "Service enquiries across all three organisations."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Consultations, training registrations, and workspace reservations."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Client service projects and milestone progress."
+    },
+    "/client_documents/{docId}": {
+      "schema": { "$ref": "#/entities/ClientDocument" },
+      "description": "Submitted client document records pointing to secure server file storage."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/CommercialInvoice" },
+      "description": "Commercial invoices for Adeleke & Co and Advance Management Consultancy."
+    },
+    "/commercial_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/CommercialPayment" },
+      "description": "Commercial Paystack payments separated from foundation finances."
+    },
+    "/foundation_donations/{donationId}": {
+      "schema": { "$ref": "#/entities/FoundationDonation" },
+      "description": "Foundation donation records kept strictly isolated from commercial finances."
+    },
+    "/foundation_volunteers/{volunteerId}": {
+      "schema": { "$ref": "#/entities/FoundationVolunteer" },
+      "description": "Foundation volunteer and partner registrations."
+    },
+    "/foundation_outreach/{outreachId}": {
+      "schema": { "$ref": "#/entities/FoundationOutreach" },
+      "description": "Foundation humanitarian outreach activities."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Automated email and portal notification history."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Editable organisation contact and registration placeholder metadata."
+    }
+  }
+}
