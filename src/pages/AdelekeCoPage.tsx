@@ -21,18 +21,18 @@ export function AdelekeCoPage({ onNavigate }: AdelekeCoPageProps) {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06172c] via-[#09213c]/95 to-[#09213c]/55" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-10 lg:py-24">
           <div className="space-y-6 lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-amber-300"><Briefcase className="h-4 w-4" /> Audit · Tax · Accounting · Advisory</div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-rose-400"><Briefcase className="h-4 w-4" /> Audit · Tax · Accounting · Advisory</div>
             <h1 className="max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Adeleke Oluwakemi E &amp; Co</h1>
             <p className="max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">Independent assurance, tax compliance, accounting and business advisory—helping organisations make informed decisions and manage their responsibilities with confidence.</p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <button type="button" onClick={() => document.getElementById('practice-enquiry')?.scrollIntoView({ behavior: 'smooth' })} className="rounded-full bg-amber-400 px-6 py-3.5 text-sm font-bold text-[#071a31] transition hover:bg-amber-300">Book a consultation <CalendarCheck2 className="ml-2 inline h-4 w-4" /></button>
+              <button type="button" onClick={() => document.getElementById('practice-enquiry')?.scrollIntoView({ behavior: 'smooth' })} className="rounded-full bg-rose-500 px-6 py-3.5 text-sm font-bold text-[#071a31] transition hover:bg-rose-400">Book a consultation <CalendarCheck2 className="ml-2 inline h-4 w-4" /></button>
               <button type="button" onClick={() => onNavigate('client-portal')} className="rounded-full border border-white/35 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Client document portal</button>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-xs text-slate-300"><span>{settings.adeleke_co.registrationPlaceholder}</span><span>{settings.adeleke_co.credentialsPlaceholder}</span></div>
           </div>
           <div className="lg:col-span-4"><div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">How we support organisations</p>
-            <div className="mt-5 space-y-4">{['Understand your financial position','Meet tax and reporting responsibilities','Strengthen internal processes and controls','Plan your next stage of business'].map((item,index)=><div key={item} className="flex items-start gap-3"><span className="font-serif text-xl text-amber-300">0{index+1}</span><p className="pt-1 text-sm leading-6 text-slate-100">{item}</p></div>)}</div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-400">How we support organisations</p>
+            <div className="mt-5 space-y-4">{['Understand your financial position','Meet tax and reporting responsibilities','Strengthen internal processes and controls','Plan your next stage of business'].map((item,index)=><div key={item} className="flex items-start gap-3"><span className="font-serif text-xl text-rose-400">0{index+1}</span><p className="pt-1 text-sm leading-6 text-slate-100">{item}</p></div>)}</div>
           </div></div>
         </div>
       </section>
@@ -58,7 +58,7 @@ export function AdelekeCoPage({ onNavigate }: AdelekeCoPageProps) {
               >
                 <div className="flex items-baseline justify-between border-b border-slate-100 pb-4">
                   <h3 className="font-serif text-2xl font-semibold text-navy-900">{svc.title}</h3>
-                  <span className="font-mono text-sm font-semibold text-gold-600">{svc.code}</span>
+                  <span className="font-mono text-sm font-semibold text-rose-700">{svc.code}</span>
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">{svc.summary}</p>
                 <ul className="space-y-2.5 pt-2">
@@ -124,7 +124,7 @@ export function AdelekeCoPage({ onNavigate }: AdelekeCoPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('client-portal')}
-                  className="text-xs font-semibold text-navy-900 underline underline-offset-4 hover:text-gold-600 cursor-pointer"
+                  className="text-xs font-semibold text-navy-900 underline underline-offset-4 hover:text-rose-700 cursor-pointer"
                 >
                   Open Secure Client Document Vault →
                 </button>
