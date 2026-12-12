@@ -53,9 +53,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => {
             const active = currentRoute === item.route;
-            return <button key={item.route} type="button" onClick={() => handleNav(item.route)} className={`relative py-2 text-[13px] font-semibold transition-colors ${active ? 'text-[#a7792c]' : 'text-slate-600 hover:text-[#102b4a]'}`}>
+            return <button key={item.route} type="button" onClick={() => handleNav(item.route)} className={`relative py-2 text-[13px] font-semibold transition-colors ${active ? 'text-[#b8324b]' : 'text-slate-600 hover:text-[#102b4a]'}`}>
               {item.label}
-              <span className={`absolute -bottom-[2px] left-0 h-0.5 rounded-full bg-amber-500 transition-all ${active ? 'w-full' : 'w-0'}`} />
+              <span className={`absolute -bottom-[2px] left-0 h-0.5 rounded-full bg-rose-600 transition-all ${active ? 'w-full' : 'w-0'}`} />
             </button>;
           })}
         </nav>
@@ -73,7 +73,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
       {mobileOpen && <div className="border-t border-slate-100 bg-white px-5 pb-5 pt-3 shadow-lg lg:hidden">
         <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col gap-1">
-          {navItems.map((item) => <button key={item.route} type="button" onClick={() => handleNav(item.route)} className={`rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${currentRoute === item.route ? 'bg-[#f6f2e9] text-[#8d6727]' : 'text-slate-700 hover:bg-slate-50'}`}>{item.label}</button>)}
+          {navItems.map((item) => <button key={item.route} type="button" onClick={() => handleNav(item.route)} className={`rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${currentRoute === item.route ? 'bg-[#eef3f8] text-[#b8324b]' : 'text-slate-700 hover:bg-slate-50'}`}>{item.label}</button>)}
           <button type="button" onClick={() => handleNav(primaryActionRoute)} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#102b4a] px-4 py-3.5 text-sm font-bold text-white">
             {primaryActionLabel}<ArrowUpRight className="h-4 w-4" />
           </button>
