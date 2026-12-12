@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, BookOpen, BriefcaseBusiness, Building2,
-  Calculator, FileCheck2, GraduationCap, HeartHandshake, ShieldCheck, Users, Wallet,
+  Calculator, GraduationCap, HeartHandshake, ShieldCheck, Users,
 } from 'lucide-react';
 import { AppRoute } from '../components/Navbar';
 import { ServiceEnquiryForm } from '../components/ServiceWorkflowForms';
