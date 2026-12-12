@@ -31,27 +31,27 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">Professional services</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-300">Professional services</p>
             <h3 className="mt-4 font-serif text-lg text-white">Adeleke Oluwakemi E &amp; Co</h3>
             <p className="mt-2 text-xs leading-6 text-slate-400">Audit, assurance, tax compliance, accounting and business advisory.</p>
             <p className="mt-3 text-xs text-slate-500">{settings.adeleke_co.emailPlaceholder}</p>
-            <button type="button" onClick={() => handleNav('adeleke-co')} className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-amber-300 transition hover:text-amber-200">Explore services <ArrowUpRight className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={() => handleNav('adeleke-co')} className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-rose-300 transition hover:text-amber-200">Explore services <ArrowUpRight className="h-3.5 w-3.5" /></button>
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">Learning & support</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-300">Learning & support</p>
             <h3 className="mt-4 font-serif text-lg text-white">Advance Management Consultancy Professional</h3>
             <p className="mt-2 text-xs leading-6 text-slate-400">Professional training, business support and workspace services.</p>
             <p className="mt-3 text-xs text-slate-500">{settings.advance_mc.emailPlaceholder}</p>
-            <button type="button" onClick={() => handleNav('advance-consultancy')} className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-amber-300 transition hover:text-amber-200">Explore programmes <ArrowUpRight className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={() => handleNav('advance-consultancy')} className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-rose-300 transition hover:text-amber-200">Explore programmes <ArrowUpRight className="h-3.5 w-3.5" /></button>
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">Community impact</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-300">Community impact</p>
             <h3 className="mt-4 font-serif text-lg text-white">Streams of Mercy Foundation</h3>
             <p className="mt-2 text-xs leading-6 text-slate-400">Welfare, education, healthcare outreach, empowerment and compassionate support.</p>
             <p className="mt-3 text-xs text-slate-500">{settings.streams_mercy.emailPlaceholder}</p>
-            <button type="button" onClick={() => handleNav('foundation')} className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-amber-300 transition hover:text-amber-200">Donate or volunteer <HeartHandshake className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={() => handleNav('foundation')} className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-rose-300 transition hover:text-amber-200">Donate or volunteer <HeartHandshake className="h-3.5 w-3.5" /></button>
           </div>
         </div>
 
