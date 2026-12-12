@@ -245,56 +245,25 @@ export function FoundationPage() {
   return (
     <div className="bg-[#FBF9F5] text-slate-900">
       {/* Humanitarian Institutional Header */}
-      <section className="bg-navy-950 text-white border-b border-navy-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-8 space-y-5">
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-amber-400">
-                <HeartHandshake className="w-4 h-4" />
-                <span>Humanitarian Non-Profit Foundation · Dedicated Charitable Governance</span>
-              </div>
-              <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-white">
-                Kemi Adeleke Streams of Mercy Foundation
-              </h1>
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                Our mission is to bring practical mercy, sustainable empowerment, educational access,
-                healthcare relief, and faith-rooted hope to vulnerable families, youths, and women.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <a
-                  href="#donate-section"
-                  className="px-6 py-3 bg-gold-500 text-navy-950 text-sm font-semibold rounded-lg hover:bg-amber-400 transition-colors"
-                >
-                  Give to a Cause
-                </a>
-                <a
-                  href="#volunteer-section"
-                  className="px-6 py-3 border border-slate-500 text-white text-sm font-medium rounded-lg hover:bg-navy-900 transition-colors"
-                >
-                  Become a Volunteer or Partner
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 bg-navy-900 border border-navy-800 rounded-xl p-6 space-y-3 text-xs text-slate-300">
-              <div className="flex items-center gap-2 text-amber-400 font-semibold">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Financial Ring-Fencing Commitment</span>
-              </div>
-              <p className="leading-relaxed">
-                Every donation and charitable pledge recorded here enters a dedicated non-profit
-                ledger completely separated from commercial consulting operations.
-              </p>
-              <div className="pt-2 border-t border-navy-800 text-slate-400 space-y-1">
-                <p>{settings.streams_mercy.registrationPlaceholder}</p>
-                <p>{settings.streams_mercy.emailPlaceholder}</p>
-              </div>
-            </div>
+      <section className="relative isolate overflow-hidden bg-[#123b35] text-white">
+        <div className="absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=85" alt="" className="h-full w-full object-cover opacity-30" /></div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#092b28] via-[#123b35]/95 to-[#123b35]/55" />
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-10 lg:py-24">
+          <div className="space-y-6 lg:col-span-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-amber-200"><HeartHandshake className="h-4 w-4" /> Mercy · Compassion · Community</div>
+            <h1 className="max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Kemi Adeleke Streams of Mercy Foundation</h1>
+            <p className="max-w-2xl text-base leading-8 text-slate-100 sm:text-lg">Demonstrating God's mercy and compassion through giving, outreach and empowerment—supporting vulnerable people and strengthening communities.</p>
+            <div className="flex flex-wrap gap-3 pt-2"><a href="#donate-section" className="rounded-full bg-amber-300 px-6 py-3.5 text-sm font-bold text-[#123b35] transition hover:bg-amber-200">Give to a cause <HeartHandshake className="ml-2 inline h-4 w-4" /></a><a href="#volunteer-section" className="rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Volunteer or partner</a></div>
           </div>
+          <div className="lg:col-span-4"><div className="rounded-3xl border border-white/20 bg-[#082a27]/75 p-6 backdrop-blur-xl">
+            <div className="flex items-center gap-2 text-amber-200"><ShieldCheck className="h-5 w-5" /><span className="text-xs font-bold uppercase tracking-[0.16em]">Our commitment</span></div>
+            <p className="mt-4 text-sm leading-7 text-slate-100">To serve with compassion, support meaningful community programmes and maintain transparent charitable operations.</p>
+            <div className="mt-5 border-t border-white/15 pt-4 text-xs leading-6 text-slate-300"><p>{settings.streams_mercy.registrationPlaceholder}</p><p>{settings.streams_mercy.emailPlaceholder}</p></div>
+          </div></div>
         </div>
       </section>
 
-      {/* The Nine Objectives */}
+            {/* The Nine Objectives */}
       <section className="py-16 lg:py-20 border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl">
