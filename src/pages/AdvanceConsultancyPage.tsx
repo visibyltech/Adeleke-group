@@ -19,18 +19,18 @@ export function AdvanceConsultancyPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071a31] via-[#102b4a]/95 to-[#102b4a]/55" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-10 lg:py-24">
           <div className="space-y-6 lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-amber-300"><Building2 className="h-4 w-4" /> Professional learning · Business support</div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-rose-400"><Building2 className="h-4 w-4" /> Professional learning · Business support</div>
             <h1 className="max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Advance Management Consultancy Professional</h1>
             <p className="max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">Build professional skills, strengthen your organisation and find the right space to work, meet or learn.</p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <button type="button" onClick={() => { setWorkflowTab('training'); document.getElementById('advance-booking-hub')?.scrollIntoView({ behavior: 'smooth' }); }} className="rounded-full bg-amber-400 px-6 py-3.5 text-sm font-bold text-[#071a31] transition hover:bg-amber-300">Explore training <GraduationCap className="ml-2 inline h-4 w-4" /></button>
+              <button type="button" onClick={() => { setWorkflowTab('training'); document.getElementById('advance-booking-hub')?.scrollIntoView({ behavior: 'smooth' }); }} className="rounded-full bg-rose-500 px-6 py-3.5 text-sm font-bold text-[#071a31] transition hover:bg-rose-400">Explore training <GraduationCap className="ml-2 inline h-4 w-4" /></button>
               <button type="button" onClick={() => { setWorkflowTab('workspace'); document.getElementById('advance-booking-hub')?.scrollIntoView({ behavior: 'smooth' }); }} className="rounded-full border border-white/35 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Reserve workspace</button>
             </div>
             <div className="border-t border-white/15 pt-5 text-xs text-slate-300"><span>{settings.advance_mc.registrationPlaceholder}</span><span className="mx-3 text-slate-500">·</span><span>{settings.advance_mc.credentialsPlaceholder}</span></div>
           </div>
           <div className="lg:col-span-4"><div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">What you can do here</p>
-            <div className="mt-5 space-y-4"><div className="flex items-center gap-3"><GraduationCap className="h-5 w-5 text-amber-300" /><span className="text-sm text-white">Register for professional training</span></div><div className="flex items-center gap-3"><Briefcase className="h-5 w-5 text-amber-300" /><span className="text-sm text-white">Request business support</span></div><div className="flex items-center gap-3"><Users className="h-5 w-5 text-amber-300" /><span className="text-sm text-white">Book meeting and training rooms</span></div></div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-400">What you can do here</p>
+            <div className="mt-5 space-y-4"><div className="flex items-center gap-3"><GraduationCap className="h-5 w-5 text-rose-400" /><span className="text-sm text-white">Register for professional training</span></div><div className="flex items-center gap-3"><Briefcase className="h-5 w-5 text-rose-400" /><span className="text-sm text-white">Request business support</span></div><div className="flex items-center gap-3"><Users className="h-5 w-5 text-rose-400" /><span className="text-sm text-white">Book meeting and training rooms</span></div></div>
           </div></div>
         </div>
       </section>
@@ -40,7 +40,7 @@ export function AdvanceConsultancyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 text-xs font-semibold text-gold-600 mb-2">
+              <div className="flex items-center gap-2 text-xs font-semibold text-rose-700 mb-2">
                 <GraduationCap className="w-4 h-4" />
                 <span>Pillar 01</span>
               </div>
@@ -71,7 +71,7 @@ export function AdvanceConsultancyPage() {
                 className="bg-white border border-slate-200 rounded-xl p-7 space-y-3"
               >
                 <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span className="font-mono font-semibold text-gold-600">{track.code}</span>
+                  <span className="font-mono font-semibold text-rose-700">{track.code}</span>
                   <span>{track.format}</span>
                 </div>
                 <h3 className="font-serif text-xl font-semibold text-navy-900">{track.title}</h3>
@@ -88,7 +88,7 @@ export function AdvanceConsultancyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 text-xs font-semibold text-gold-600 mb-2">
+              <div className="flex items-center gap-2 text-xs font-semibold text-rose-700 mb-2">
                 <Briefcase className="w-4 h-4" />
                 <span>Pillar 02</span>
               </div>
@@ -106,7 +106,7 @@ export function AdvanceConsultancyPage() {
                 setWorkflowTab('workspace');
                 document.getElementById('advance-booking-hub')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="px-5 py-2.5 bg-gold-500 text-navy-950 text-xs font-semibold rounded-lg hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-5 py-2.5 bg-rose-600 text-navy-950 text-xs font-semibold rounded-lg hover:bg-rose-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Reserve Workspace
             </button>
@@ -120,7 +120,7 @@ export function AdvanceConsultancyPage() {
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-xs font-medium text-navy-900">
-                    <Users className="w-4 h-4 text-gold-600" />
+                    <Users className="w-4 h-4 text-rose-700" />
                     <span>{space.capacity}</span>
                   </div>
                   <h3 className="font-serif text-lg font-semibold text-navy-900">{space.name}</h3>
