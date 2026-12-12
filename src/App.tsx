@@ -35,7 +35,7 @@ export default function App() {
 
   const navigate = (next: AppRoute) => {
     setRoute(next);
-    window.history.replaceState(null, '', `#${next}`);
+    if (next !== route) window.history.pushState({ route: next }, '', `#${next}`);
   };
 
   useEffect(() => {
