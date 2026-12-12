@@ -8,9 +8,9 @@
   --color-navy-950: #071426;
   --color-navy-900: #0b1f3a;
   --color-navy-800: #132d52;
-  --color-rose-700: #b8324b;
-  --color-rose-600: #174f88;
-  --color-blue-50: #eef3f8;
+  --color-brand-red: #b8324b;
+  --color-brand-blue: #174f88;
+  --color-brand-soft: #eef3f8;
 }
 
 @layer base {
