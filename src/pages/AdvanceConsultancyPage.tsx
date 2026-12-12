@@ -14,30 +14,28 @@ export function AdvanceConsultancyPage() {
   return (
     <div className="bg-slate-50 text-slate-900">
       {/* Branded Header */}
-      <section className="bg-navy-900 text-white border-b border-navy-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <div className="max-w-3xl space-y-5">
-            <div className="flex items-center gap-2.5 text-xs font-semibold text-amber-400">
-              <Building2 className="w-4 h-4" />
-              <span>Executive Education · Business Support · Workspace Infrastructure</span>
+      <section className="relative isolate overflow-hidden bg-[#102b4a] text-white">
+        <div className="absolute inset-0 -z-20"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=2000&q=85" alt="" className="h-full w-full object-cover opacity-25" /></div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071a31] via-[#102b4a]/95 to-[#102b4a]/55" />
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-10 lg:py-24">
+          <div className="space-y-6 lg:col-span-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-amber-300"><Building2 className="h-4 w-4" /> Professional learning · Business support</div>
+            <h1 className="max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Advance Management Consultancy Professional</h1>
+            <p className="max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">Build professional skills, strengthen your organisation and find the right space to work, meet or learn.</p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <button type="button" onClick={() => { setWorkflowTab('training'); document.getElementById('advance-booking-hub')?.scrollIntoView({ behavior: 'smooth' }); }} className="rounded-full bg-amber-400 px-6 py-3.5 text-sm font-bold text-[#071a31] transition hover:bg-amber-300">Explore training <GraduationCap className="ml-2 inline h-4 w-4" /></button>
+              <button type="button" onClick={() => { setWorkflowTab('workspace'); document.getElementById('advance-booking-hub')?.scrollIntoView({ behavior: 'smooth' }); }} className="rounded-full border border-white/35 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Reserve workspace</button>
             </div>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-white">
-              Advance Management Consultancy Professional
-            </h1>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Developing high-performing corporate teams through practical management training while
-              providing executive workspaces, boardrooms, and administrative support services.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-400">
-              <span>{settings.advance_mc.registrationPlaceholder}</span>
-              <span aria-hidden="true">·</span>
-              <span>{settings.advance_mc.credentialsPlaceholder}</span>
-            </div>
+            <div className="border-t border-white/15 pt-5 text-xs text-slate-300"><span>{settings.advance_mc.registrationPlaceholder}</span><span className="mx-3 text-slate-500">·</span><span>{settings.advance_mc.credentialsPlaceholder}</span></div>
           </div>
+          <div className="lg:col-span-4"><div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">What you can do here</p>
+            <div className="mt-5 space-y-4"><div className="flex items-center gap-3"><GraduationCap className="h-5 w-5 text-amber-300" /><span className="text-sm text-white">Register for professional training</span></div><div className="flex items-center gap-3"><Briefcase className="h-5 w-5 text-amber-300" /><span className="text-sm text-white">Request business support</span></div><div className="flex items-center gap-3"><Users className="h-5 w-5 text-amber-300" /><span className="text-sm text-white">Book meeting and training rooms</span></div></div>
+          </div></div>
         </div>
       </section>
 
-      {/* Training & Professional Development */}
+            {/* Training & Professional Development */}
       <section className="py-16 lg:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
