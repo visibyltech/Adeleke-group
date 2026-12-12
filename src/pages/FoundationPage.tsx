@@ -250,13 +250,13 @@ export function FoundationPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#092b28] via-[#123b35]/95 to-[#123b35]/55" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:px-10 lg:py-24">
           <div className="space-y-6 lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-amber-200"><HeartHandshake className="h-4 w-4" /> Mercy · Compassion · Community</div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-rose-300"><HeartHandshake className="h-4 w-4" /> Mercy · Compassion · Community</div>
             <h1 className="max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Kemi Adeleke Streams of Mercy Foundation</h1>
             <p className="max-w-2xl text-base leading-8 text-slate-100 sm:text-lg">Demonstrating God's mercy and compassion through giving, outreach and empowerment—supporting vulnerable people and strengthening communities.</p>
-            <div className="flex flex-wrap gap-3 pt-2"><a href="#donate-section" className="rounded-full bg-amber-300 px-6 py-3.5 text-sm font-bold text-[#123b35] transition hover:bg-amber-200">Give to a cause <HeartHandshake className="ml-2 inline h-4 w-4" /></a><a href="#volunteer-section" className="rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Volunteer or partner</a></div>
+            <div className="flex flex-wrap gap-3 pt-2"><a href="#donate-section" className="rounded-full bg-rose-400 px-6 py-3.5 text-sm font-bold text-[#123b35] transition hover:bg-rose-300">Give to a cause <HeartHandshake className="ml-2 inline h-4 w-4" /></a><a href="#volunteer-section" className="rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Volunteer or partner</a></div>
           </div>
           <div className="lg:col-span-4"><div className="rounded-3xl border border-white/20 bg-[#082a27]/75 p-6 backdrop-blur-xl">
-            <div className="flex items-center gap-2 text-amber-200"><ShieldCheck className="h-5 w-5" /><span className="text-xs font-bold uppercase tracking-[0.16em]">Our commitment</span></div>
+            <div className="flex items-center gap-2 text-rose-300"><ShieldCheck className="h-5 w-5" /><span className="text-xs font-bold uppercase tracking-[0.16em]">Our commitment</span></div>
             <p className="mt-4 text-sm leading-7 text-slate-100">To serve with compassion, support meaningful community programmes and maintain transparent charitable operations.</p>
             <div className="mt-5 border-t border-white/15 pt-4 text-xs leading-6 text-slate-300"><p>{settings.streams_mercy.registrationPlaceholder}</p><p>{settings.streams_mercy.emailPlaceholder}</p></div>
           </div></div>
@@ -267,7 +267,7 @@ export function FoundationPage() {
       <section className="py-16 lg:py-20 border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-widest uppercase text-gold-600">
+            <p className="text-xs font-semibold tracking-widest uppercase text-rose-700">
               Foundation Charter
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy-900 mt-2">
@@ -285,7 +285,7 @@ export function FoundationPage() {
                 key={item.number}
                 className="bg-white border border-stone-200 rounded-xl p-6 space-y-3"
               >
-                <span className="font-mono text-xs font-semibold text-gold-600">
+                <span className="font-mono text-xs font-semibold text-rose-700">
                   Objective {item.number}
                 </span>
                 <h3 className="font-serif text-xl font-semibold text-navy-900">{item.title}</h3>
@@ -334,7 +334,7 @@ export function FoundationPage() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span className="font-medium text-gold-600">{activity.pillar}</span>
+                    <span className="font-medium text-rose-700">{activity.pillar}</span>
                     <span className="capitalize font-medium text-navy-900">{activity.status}</span>
                   </div>
                   <h3 className="font-serif text-xl font-semibold text-navy-900">
@@ -364,7 +364,7 @@ export function FoundationPage() {
           {/* Donation Module */}
           <div id="donate-section" className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 space-y-6">
             <div>
-              <p className="text-xs font-semibold text-gold-600">Dedicated Foundation Giving</p>
+              <p className="text-xs font-semibold text-rose-700">Dedicated Foundation Giving</p>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy-900 mt-1">
                 Support a Humanitarian Pillar
               </h2>
@@ -548,7 +548,7 @@ export function FoundationPage() {
             className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 space-y-6"
           >
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-gold-600">
+              <div className="flex items-center gap-2 text-xs font-semibold text-rose-700">
                 <Users className="w-4 h-4" />
                 <span>Serve With Us</span>
               </div>
@@ -706,7 +706,7 @@ export function FoundationPage() {
                 <button
                   type="submit"
                   disabled={volSubmitting}
-                  className="w-full py-3 px-6 bg-gold-500 text-navy-950 text-sm font-semibold rounded-lg hover:bg-amber-400 disabled:opacity-50 transition-colors cursor-pointer"
+                  className="w-full py-3 px-6 bg-rose-600 text-navy-950 text-sm font-semibold rounded-lg hover:bg-rose-500 disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   {volSubmitting ? 'Submitting Registration...' : 'Submit Volunteer / Partner Application'}
                 </button>
